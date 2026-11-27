@@ -41,7 +41,7 @@ class Ticket implements \Stringable
     #[Assert\Choice(choices: self::STATUSES)]
     private string $status = 'available';
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
     #[ORM\Column(nullable: true)]

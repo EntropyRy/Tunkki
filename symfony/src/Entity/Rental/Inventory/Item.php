@@ -69,10 +69,10 @@ class Item implements \Stringable
     #[ORM\ManyToMany(targetEntity: Tag::class, cascade: ['persist'])]
     private Collection $tags;
 
-    #[ORM\Column(name: 'Rent', type: 'decimal', precision: 7, scale: 2, nullable: true)]
+    #[ORM\Column(name: 'Rent', type: Types::DECIMAL, precision: 7, scale: 2, nullable: true)]
     private $rent;
 
-    #[ORM\Column(name: 'compensationPrice', type: 'decimal', precision: 7, scale: 2, nullable: true)]
+    #[ORM\Column(name: 'compensationPrice', type: Types::DECIMAL, precision: 7, scale: 2, nullable: true)]
     private $compensationPrice;
 
     #[ORM\Column(name: 'RentNotice', type: Types::STRING, length: 5000, nullable: true)]
@@ -117,10 +117,10 @@ class Item implements \Stringable
     #[ORM\ManyToMany(targetEntity: Package::class, inversedBy: 'items')]
     private Collection $packages;
 
-    #[ORM\Column(name: 'Commission', type: 'datetime', nullable: true)]
+    #[ORM\Column(name: 'Commission', type: Types::DATETIME_MUTABLE, nullable: true)]
     private ?\DateTime $commission = null;
 
-    #[ORM\Column(name: 'purchasePrice', type: 'decimal', precision: 7, scale: 2, nullable: true)]
+    #[ORM\Column(name: 'purchasePrice', type: Types::DECIMAL, precision: 7, scale: 2, nullable: true)]
     private $purchasePrice;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
@@ -131,10 +131,10 @@ class Item implements \Stringable
     #[ORM\JoinColumn(name: 'modifier_id', referencedColumnName: 'id', onDelete: 'SET NULL')]
     private ?User $modifier = null;
 
-    #[ORM\Column(name: 'createdAt', type: 'datetime_immutable')]
+    #[ORM\Column(name: 'createdAt', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
-    #[ORM\Column(name: 'updatedAt', type: 'datetime_immutable')]
+    #[ORM\Column(name: 'updatedAt', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
     public function getId(): ?int

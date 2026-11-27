@@ -37,10 +37,10 @@ class StatusEvent implements \Stringable
     #[ORM\Column(name: 'Description', type: Types::STRING, length: 5000, nullable: true)]
     private ?string $description = null;
 
-    #[ORM\Column(name: 'CreatedAt', type: 'datetime_immutable')]
+    #[ORM\Column(name: 'CreatedAt', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
-    #[ORM\Column(name: 'UpdatedAt', type: 'datetime_immutable')]
+    #[ORM\Column(name: 'UpdatedAt', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
     #[ORM\ManyToOne(targetEntity: User::class)]

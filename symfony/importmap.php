@@ -105,7 +105,7 @@ return [
         'type' => 'css',
     ],
     'signature_pad' => [
-        'version' => '5.1.4',
+        'version' => '5.1.7',
     ],
     'moment/min/moment-with-locales.min.js' => [
         'version' => '2.31.0',
@@ -121,7 +121,7 @@ return [
         'version' => '1.25.13',
     ],
     'prosemirror-view' => [
-        'version' => '1.43.0',
+        'version' => '1.44.0',
     ],
     'prosemirror-transform' => [
         'version' => '1.12.7',
@@ -158,7 +158,7 @@ return [
         'version' => '2.7.0',
     ],
     '@orchidjs/sifter' => [
-        'version' => '1.1.0',
+        'version' => '1.2.0',
     ],
     '@orchidjs/unicode-variants' => [
         'version' => '1.2.2',
@@ -199,11 +199,11 @@ return [
         'version' => '1.3.4',
     ],
     'prosemirror-view/style/prosemirror.min.css' => [
-        'version' => '1.43.0',
+        'version' => '1.44.0',
         'type' => 'css',
     ],
     '@stripe/stripe-js' => [
-        'version' => '10.3.0',
+        'version' => '10.4.0',
     ],
     '@toast-ui/editor/dist/theme/toastui-editor-dark.css' => [
         'version' => '3.2.3',

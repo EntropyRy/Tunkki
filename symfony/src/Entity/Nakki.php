@@ -24,10 +24,10 @@ class Nakki implements \Stringable
     #[Assert\NotBlank]
     private NakkiDefinition $definition;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $startAt;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $endAt;
 
     /**
@@ -41,7 +41,7 @@ class Nakki implements \Stringable
     #[Assert\NotBlank]
     private Nakkikone $nakkikone;
 
-    #[ORM\Column(type: 'dateinterval')]
+    #[ORM\Column(type: Types::DATEINTERVAL)]
     private \DateInterval $nakkiInterval;
 
     #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'responsibleForNakkis')]

@@ -64,17 +64,17 @@ class Booking implements \Stringable
     #[ORM\Column(name: 'cancelled', type: Types::BOOLEAN)]
     private bool $cancelled = false;
 
-    #[ORM\Column(name: 'retrieval', type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(name: 'retrieval', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $retrieval = null;
 
     #[ORM\Column(
         name: 'return_date',
-        type: 'datetime_immutable',
+        type: Types::DATETIME_IMMUTABLE,
         nullable: true,
     ),]
     private ?\DateTimeImmutable $returning = null;
 
-    #[ORM\Column(name: 'paid_date', type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(name: 'paid_date', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $paid_date = null;
 
     /** @var Collection<int, Item> */
@@ -148,7 +148,7 @@ class Booking implements \Stringable
      */
     #[ORM\Column(
         name: 'actualPrice',
-        type: 'decimal',
+        type: Types::DECIMAL,
         precision: 7,
         scale: 2,
         nullable: true,
@@ -170,16 +170,16 @@ class Booking implements \Stringable
     #[ORM\ManyToOne(targetEntity: User::class)]
     private ?User $creator = null;
 
-    #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
+    #[ORM\Column(name: 'created_at', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     private ?User $modifier = null;
 
-    #[ORM\Column(name: 'modified_at', type: 'datetime_immutable')]
+    #[ORM\Column(name: 'modified_at', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $modifiedAt;
 
-    #[ORM\Column(name: 'booking_date', type: 'date_immutable')]
+    #[ORM\Column(name: 'booking_date', type: Types::DATE_IMMUTABLE)]
     #[Assert\NotBlank]
     private \DateTimeImmutable $bookingDate;
 
@@ -190,7 +190,7 @@ class Booking implements \Stringable
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
     private ?string $reasonForDiscount = null;
 
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $renterSignature = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]

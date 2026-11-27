@@ -29,25 +29,25 @@ class Reward implements \Stringable
     #[ORM\ManyToMany(targetEntity: Booking::class, inversedBy: 'rewards')]
     private Collection $bookings;
 
-    #[ORM\Column(type: 'decimal', precision: 10, scale: 2, nullable: true)]
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
     private ?string $reward = null;
 
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $paid = false;
 
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $paidDate = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     private ?User $PaymentHandledBy = null;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
     #[ORM\Column(type: Types::INTEGER)]
     private int $Weight = 0;
 
-    #[ORM\Column(type: 'decimal', precision: 10, scale: 2, nullable: true)]
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
     private ?string $Evenout = null;
 
     public function __construct()

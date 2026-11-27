@@ -22,10 +22,10 @@ class BillableEvent implements \Stringable
     #[ORM\ManyToOne(targetEntity: '\\'.Booking::class, inversedBy: 'billableEvents')]
     private ?Booking $booking = null;
 
-    #[ORM\Column(name: 'description', type: 'text')]
+    #[ORM\Column(name: 'description', type: Types::TEXT)]
     private string $description = '';
 
-    #[ORM\Column(name: 'unitPrice', type: 'decimal', precision: 7, scale: 2)]
+    #[ORM\Column(name: 'unitPrice', type: Types::DECIMAL, precision: 7, scale: 2)]
     private string $unitPrice = '';
 
     public function getId(): ?int

@@ -40,14 +40,14 @@ class Contract implements \Stringable
     /**
      * Primary (Finnish) content is required. Empty string sentinel until explicitly set.
      */
-    #[ORM\Column(type: 'text')]
+    #[ORM\Column(type: Types::TEXT)]
     private string $ContentFi = '';
 
     /**
      * Stored as immutable timestamp. Migration required if DB platform differentiates.
      * Non-null invariant (set in constructor + lifecycle).
      */
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
     #[ORM\Column(type: Types::STRING, length: 255, unique: true)]
@@ -56,16 +56,16 @@ class Contract implements \Stringable
     /**
      * Stored as immutable timestamp. Set on persist only. Non-null invariant.
      */
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $ContentEn = null;
 
     /**
      * Domain decision: validFrom represents a planned activation instant; immutable is appropriate.
      */
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $validFrom = null;
 
     public function __construct()

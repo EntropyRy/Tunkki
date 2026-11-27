@@ -64,10 +64,10 @@ class Member implements \Stringable
     ),]
     private ?string $CityOfResidence = null;
 
-    #[ORM\Column(name: 'createdAt', type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(name: 'createdAt', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $createdAt = null;
 
-    #[ORM\Column(name: 'updatedAt', type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(name: 'updatedAt', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $updatedAt = null;
 
     #[ORM\Column(name: 'isActiveMember', type: Types::BOOLEAN)]
@@ -76,18 +76,18 @@ class Member implements \Stringable
     #[ORM\Column(name: 'StudentUnionMember', type: Types::BOOLEAN)]
     private bool $StudentUnionMember = false;
 
-    #[ORM\Column(name: 'Application', type: 'text', nullable: true)]
+    #[ORM\Column(name: 'Application', type: Types::TEXT, nullable: true)]
     private ?string $Application = null;
 
-    #[ORM\Column(name: 'reject_reason', type: 'text', nullable: true)]
+    #[ORM\Column(name: 'reject_reason', type: Types::TEXT, nullable: true)]
     private ?string $rejectReason = null;
 
-    #[ORM\Column(name: 'ApplicationDate', type: 'datetime', nullable: true)]
+    #[ORM\Column(name: 'ApplicationDate', type: Types::DATETIME_MUTABLE, nullable: true)]
     private ?\DateTime $ApplicationDate = null;
 
     #[ORM\Column(
         name: 'ApplicationHandledDate',
-        type: 'datetime',
+        type: Types::DATETIME_MUTABLE,
         nullable: true,
     ),]
     private ?\DateTime $ApplicationHandledDate = null;

@@ -59,13 +59,13 @@ class Event implements \Stringable
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $EventDate;
 
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $publishDate = null;
 
     #[ORM\ManyToOne(targetEntity: Media::class, cascade: ['persist'])]
     private ?Media $picture = null;
 
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $css = '/* Event CSS - remove this comment block to activate
 /* Light theme */
 :root, [data-bs-theme=light] {
@@ -95,10 +95,10 @@ class Event implements \Stringable
 }
 */';
 
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $Content = "Use these:\n{{ dj_timetable }}\n{{ vj_timetable }}\n{{ dj_bio }}\n{{ vj_bio }}\n{{ art_bio }}\n{{ rsvp }}\n{{ links }}\n{{ happening_list }}";
 
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $Sisallys = "Käytä näitä, vaikka monta kertaa:\n{{ dj_timetable }}\n{{ vj_timetable }}\n{{ dj_bio }}\n{{ vj_bio }}\n{{ art_bio }}\n{{ rsvp }}\n{{ links }}\n{{ happening_list }}";
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
@@ -155,7 +155,7 @@ class Event implements \Stringable
     #[OrderBy(['stage' => 'ASC', 'StartTime' => 'ASC'])]
     private Collection $eventArtistInfos;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
@@ -192,10 +192,10 @@ class Event implements \Stringable
     #[ORM\Column(type: Types::BOOLEAN, nullable: true)]
     private ?bool $artistSignUpEnabled = false;
 
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $artistSignUpEnd = null;
 
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $artistSignUpStart = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
@@ -224,16 +224,16 @@ class Event implements \Stringable
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
     private ?int $ticketPrice = null;
 
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $ticketInfoFi = null;
 
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $ticketInfoEn = null;
 
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $ticketPresaleStart = null;
 
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $ticketPresaleEnd = null;
 
     #[ORM\Column(type: Types::INTEGER)]

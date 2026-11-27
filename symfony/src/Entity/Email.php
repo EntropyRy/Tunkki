@@ -21,7 +21,7 @@ class Email implements \Stringable
     #[ORM\Column(type: Types::STRING, length: 255)]
     private string $subject = '';
 
-    #[ORM\Column(type: 'text')]
+    #[ORM\Column(type: Types::TEXT)]
     private string $body = '';
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true, enumType: EmailPurpose::class)]
@@ -33,10 +33,10 @@ class Email implements \Stringable
     #[ORM\Column(type: Types::JSON)]
     private array $recipientGroups = [];
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
     #[ORM\Column(type: Types::BOOLEAN, nullable: true)]

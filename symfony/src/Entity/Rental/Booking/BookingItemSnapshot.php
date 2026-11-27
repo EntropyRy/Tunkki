@@ -22,10 +22,10 @@ class BookingItemSnapshot implements \Stringable
     #[ORM\Column(type: Types::INTEGER)]
     private ?int $id = null;
 
-    #[ORM\Column(type: 'decimal', precision: 7, scale: 2, nullable: true)]
+    #[ORM\Column(type: Types::DECIMAL, precision: 7, scale: 2, nullable: true)]
     private ?string $rent = null;
 
-    #[ORM\Column(type: 'decimal', precision: 7, scale: 2, nullable: true)]
+    #[ORM\Column(type: Types::DECIMAL, precision: 7, scale: 2, nullable: true)]
     private ?string $compensationPrice = null;
 
     public function __construct(

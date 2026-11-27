@@ -45,10 +45,10 @@ class User implements UserInterface, \Stringable, PasswordAuthenticatedUserInter
     #[ORM\JoinColumn(unique: true, nullable: false, onDelete: 'CASCADE')]
     private Member $member;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $CreatedAt;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $UpdatedAt;
 
     /**
@@ -61,7 +61,7 @@ class User implements UserInterface, \Stringable, PasswordAuthenticatedUserInter
     ),]
     private Collection $rewards;
 
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $LastLogin = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]

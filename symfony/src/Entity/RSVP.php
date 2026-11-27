@@ -25,7 +25,7 @@ class RSVP implements \Stringable
     #[ORM\JoinColumn(nullable: true)]
     private ?Member $member = null;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
     #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: true)]

@@ -34,7 +34,7 @@ class EventArtistInfo implements \Stringable
     #[ORM\ManyToOne(targetEntity: Artist::class, cascade: ['persist'])]
     private ?Artist $artistClone = null;
 
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $freeWord = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]

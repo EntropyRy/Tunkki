@@ -32,7 +32,7 @@ class Artist implements \Stringable
     private ?string $type = null;
 
     #[Assert\NotBlank(message: 'artist.form.bio_required')]
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $bio = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
@@ -49,17 +49,17 @@ class Artist implements \Stringable
     #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
     private Collection $eventArtistInfos;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
     #[ORM\ManyToOne(targetEntity: Member::class, inversedBy: 'artist')]
     private ?Member $member = null;
 
     #[Assert\NotBlank(message: 'artist.form.bio_en_required')]
-    #[ORM\Column(type: 'text', nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $bioEn = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]

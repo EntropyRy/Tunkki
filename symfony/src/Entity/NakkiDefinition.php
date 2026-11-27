@@ -22,10 +22,10 @@ class NakkiDefinition implements \Stringable
     #[ORM\Column(type: Types::STRING, length: 255)]
     private string $nameEn = '';
 
-    #[ORM\Column(type: 'text')]
+    #[ORM\Column(type: Types::TEXT)]
     private string $DescriptionFi = '';
 
-    #[ORM\Column(type: 'text')]
+    #[ORM\Column(type: Types::TEXT)]
     private string $DescriptionEn = '';
 
     #[ORM\Column(type: Types::BOOLEAN, nullable: true)]

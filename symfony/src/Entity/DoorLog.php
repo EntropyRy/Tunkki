@@ -24,7 +24,7 @@ class DoorLog
     /**
      * Immutable creation timestamp; initialized in constructor.
      */
-    #[ORM\Column(type: 'datetime_immutable')]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
