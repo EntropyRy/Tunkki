@@ -1546,7 +1546,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type SonataAdminConfig = array{
  *     security?: array{
- *         handler?: scalar|Param|null, // Default: "sonata.admin.security.handler.noop"
+ *         handler?: scalar|Param|null, // Not setting it is deprecated. It falls back to "sonata.admin.security.handler.noop", which grants every action to everybody passing the firewall. // Default: null
  *         information?: array<string, Param|string|list<scalar|Param|null>>,
  *         admin_permissions?: list<scalar|Param|null>,
  *         role_admin?: scalar|Param|null, // Role which will see the top nav bar and dropdown groups regardless of its configuration // Default: "ROLE_SONATA_ADMIN"

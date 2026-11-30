@@ -105,7 +105,7 @@ return [
         'type' => 'css',
     ],
     'signature_pad' => [
-        'version' => '5.1.7',
+        'version' => '5.1.8',
     ],
     'moment/min/moment-with-locales.min.js' => [
         'version' => '2.31.0',
