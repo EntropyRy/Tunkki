@@ -224,6 +224,7 @@ menu:
   admin: Admin
 event:
   no_artists: Artists have not been selected yet.
+  meeting_link_inactive: The meeting link will activate before the meeting starts.
   badge:
     stream: Internet Stream
     clubroom: Takes place at our clubroom

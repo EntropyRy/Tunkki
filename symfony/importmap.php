@@ -95,17 +95,17 @@ return [
         'version' => '2.11.8',
     ],
     'html5-qrcode' => [
-        'version' => '2.3.8',
+        'version' => '2.3.9',
     ],
     '@hotwired/turbo' => [
         'version' => '8.0.23',
     ],
     '@fontsource-variable/space-grotesk/index.css' => [
-        'version' => '5.3.0',
+        'version' => '5.3.1',
         'type' => 'css',
     ],
     'signature_pad' => [
-        'version' => '5.1.8',
+        'version' => '5.1.9',
     ],
     'moment/min/moment-with-locales.min.js' => [
         'version' => '2.31.0',
@@ -121,10 +121,10 @@ return [
         'version' => '1.25.13',
     ],
     'prosemirror-view' => [
-        'version' => '1.44.0',
+        'version' => '1.44.3',
     ],
     'prosemirror-transform' => [
-        'version' => '1.12.7',
+        'version' => '1.12.8',
     ],
     'prosemirror-state' => [
         'version' => '1.4.4',
@@ -139,7 +139,7 @@ return [
         'version' => '1.7.0',
     ],
     'prosemirror-history' => [
-        'version' => '1.5.2',
+        'version' => '1.5.3',
     ],
     'sortablejs' => [
         'version' => '1.15.7',
@@ -199,11 +199,11 @@ return [
         'version' => '1.3.4',
     ],
     'prosemirror-view/style/prosemirror.min.css' => [
-        'version' => '1.44.0',
+        'version' => '1.44.3',
         'type' => 'css',
     ],
     '@stripe/stripe-js' => [
-        'version' => '10.4.0',
+        'version' => '10.5.0',
     ],
     '@toast-ui/editor/dist/theme/toastui-editor-dark.css' => [
         'version' => '3.2.3',

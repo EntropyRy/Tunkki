@@ -221,7 +221,7 @@
                     </span>
                 {% elseif event.EventDate|date_modify('-8hours') > date('now') %}
                     <span>
-                        <a class="btn btn-outline-info">
+                        <a class="btn btn-outline-info event-meeting-link" title="{{ 'event.meeting_link_inactive'|trans }}" data-bs-toggle="tooltip" data-bs-title="{{ 'event.meeting_link_inactive'|trans }}" tabindex="0" role="button" aria-disabled="true">
                             <i class="fas fa-laptop"></i>
                             {{ 'Join remotely'|trans }}
                         </a>

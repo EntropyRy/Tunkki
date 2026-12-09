@@ -13,6 +13,7 @@
 /public/build/
 /config/secrets/dev/dev.decrypt.private.php
 /config/secrets/oauth
+/config/reference.php
 
 ###> symfony/framework-bundle ###
 /.env.local

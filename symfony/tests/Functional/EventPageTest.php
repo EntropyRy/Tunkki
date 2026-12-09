@@ -136,4 +136,41 @@ final class EventPageTest extends FixturesWebTestCase
         $this->assertMetaTagContentNotContains($crawler, 'property', 'og:description', 'unknown_token');
         $this->assertMetaTagContentNotContains($crawler, 'property', 'og:description', '[Entropy]');
     }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('inactiveMeetingLinkTooltipProvider')]
+    public function testInactiveMeetingLinkExplainsWhenItWillActivate(
+        string $locale,
+        string $expectedTooltip,
+    ): void {
+        $slug = 'remote-meeting-'.bin2hex(random_bytes(6));
+        $event = EventFactory::new()->published()->create([
+            'url' => $slug,
+            'webMeetingUrl' => 'https://meet.example.test/room',
+            'eventDate' => new \DateTimeImmutable('+9 days'),
+        ]);
+        $path = sprintf(
+            'en' === $locale ? '/en/%d/%s' : '/%d/%s',
+            (int) $event->getEventDate()->format('Y'),
+            $slug,
+        );
+
+        $this->client->request('GET', $path);
+
+        $this->assertResponseIsSuccessful();
+        $inactiveMeetingLink = $this->client->getCrawler()->filterXPath(
+            sprintf(
+                '//a[contains(concat(" ", normalize-space(@class), " "), " event-meeting-link ") and @title="%s" and not(@href)]',
+                $expectedTooltip,
+            ),
+        );
+        self::assertSame(1, $inactiveMeetingLink->count());
+    }
+
+    public static function inactiveMeetingLinkTooltipProvider(): array
+    {
+        return [
+            ['fi', 'Kokouslinkki aktivoituu ennen kokouksen alkua.'],
+            ['en', 'The meeting link will activate before the meeting starts.'],
+        ];
+    }
 }

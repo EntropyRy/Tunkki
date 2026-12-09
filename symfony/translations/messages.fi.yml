@@ -311,6 +311,7 @@ page:
       puzzle: Tarkoittaa että on tarkoitettu varaosiksi eli vaatii isompaa korjausta
 event:
   no_artists: Artisteja ei ole vielä valittu
+  meeting_link_inactive: Kokouslinkki aktivoituu ennen kokouksen alkua.
   badge:
     stream: Internet lähetys
     clubroom: Tapahtuu kerhohuoneella
