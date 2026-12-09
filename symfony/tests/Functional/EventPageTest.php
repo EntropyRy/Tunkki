@@ -148,7 +148,7 @@ final class EventPageTest extends FixturesWebTestCase
             'webMeetingUrl' => 'https://meet.example.test/room',
             'eventDate' => new \DateTimeImmutable('+9 days'),
         ]);
-        $path = sprintf(
+        $path = \sprintf(
             'en' === $locale ? '/en/%d/%s' : '/%d/%s',
             (int) $event->getEventDate()->format('Y'),
             $slug,
@@ -158,7 +158,7 @@ final class EventPageTest extends FixturesWebTestCase
 
         $this->assertResponseIsSuccessful();
         $inactiveMeetingLink = $this->client->getCrawler()->filterXPath(
-            sprintf(
+            \sprintf(
                 '//a[contains(concat(" ", normalize-space(@class), " "), " event-meeting-link ") and @title="%s" and not(@href)]',
                 $expectedTooltip,
             ),
