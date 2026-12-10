@@ -109,7 +109,7 @@ final class ActiveMemberApplicationTest extends FixturesWebTestCase
         $memberRepo = $this->em()->getRepository(\App\Entity\Member::class);
         $refreshedMember = $memberRepo->find($member->getId());
         $applicationDate = $refreshedMember->getApplicationDate();
-        $this->assertInstanceOf(\DateTime::class, $applicationDate, 'ApplicationDate should be set after submission');
+        $this->assertInstanceOf(\DateTimeImmutable::class, $applicationDate, 'ApplicationDate should be set after submission');
     }
 
     public function testApplicationTextIsPersisted(): void
@@ -167,7 +167,7 @@ final class ActiveMemberApplicationTest extends FixturesWebTestCase
     {
         $member = MemberFactory::new()->applicationPending()->create();
         $originalDate = $member->getApplicationDate();
-        $this->assertInstanceOf(\DateTime::class, $originalDate);
+        $this->assertInstanceOf(\DateTimeImmutable::class, $originalDate);
 
         $this->loginAsMember($member->getEmail());
         $this->seedClientHome('en');

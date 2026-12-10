@@ -24,16 +24,6 @@ class EmailSendDelivery
     #[ORM\Column(type: Types::INTEGER)]
     private ?int $id = null;
 
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    private EmailSendJob $job;
-
-    #[ORM\Column(type: Types::STRING, length: 255)]
-    private string $recipientEmail;
-
-    #[ORM\Column(type: Types::STRING, length: 10)]
-    private string $locale;
-
     #[ORM\Column(type: Types::STRING, length: 255)]
     private string $subject;
 
@@ -62,11 +52,12 @@ class EmailSendDelivery
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $processedAt = null;
 
-    public function __construct(EmailSendJob $job, string $recipientEmail, string $locale, Email $email)
+    public function __construct(#[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    private EmailSendJob $job, #[ORM\Column(type: Types::STRING, length: 255)]
+    private string $recipientEmail, #[ORM\Column(type: Types::STRING, length: 10)]
+    private string $locale, Email $email)
     {
-        $this->job = $job;
-        $this->recipientEmail = $recipientEmail;
-        $this->locale = $locale;
         $this->subject = $email->getSubject();
         $this->body = $email->getBody();
         $this->replyTo = $email->getReplyTo();
@@ -75,17 +66,60 @@ class EmailSendDelivery
         $this->image = $email->getEvent()?->getPicture();
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getJob(): EmailSendJob { return $this->job; }
-    public function getRecipientEmail(): string { return $this->recipientEmail; }
-    public function getLocale(): string { return $this->locale; }
-    public function getSubject(): string { return $this->subject; }
-    public function getBody(): string { return $this->body; }
-    public function getReplyTo(): ?string { return $this->replyTo; }
-    public function getPurpose(): EmailPurpose { return $this->purpose; }
-    public function getImage(): ?SonataMediaMedia { return $this->image; }
-    public function getStatus(): string { return $this->status; }
-    public function getAddLoginLinksToFooter(): bool { return $this->addLoginLinksToFooter; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getJob(): EmailSendJob
+    {
+        return $this->job;
+    }
+
+    public function getRecipientEmail(): string
+    {
+        return $this->recipientEmail;
+    }
+
+    public function getLocale(): string
+    {
+        return $this->locale;
+    }
+
+    public function getSubject(): string
+    {
+        return $this->subject;
+    }
+
+    public function getBody(): string
+    {
+        return $this->body;
+    }
+
+    public function getReplyTo(): ?string
+    {
+        return $this->replyTo;
+    }
+
+    public function getPurpose(): EmailPurpose
+    {
+        return $this->purpose;
+    }
+
+    public function getImage(): ?SonataMediaMedia
+    {
+        return $this->image;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function getAddLoginLinksToFooter(): bool
+    {
+        return $this->addLoginLinksToFooter;
+    }
 
     public function claim(): bool
     {

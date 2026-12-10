@@ -117,8 +117,8 @@ class Item implements \Stringable
     #[ORM\ManyToMany(targetEntity: Package::class, inversedBy: 'items')]
     private Collection $packages;
 
-    #[ORM\Column(name: 'Commission', type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTime $commission = null;
+    #[ORM\Column(name: 'Commission', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $commission = null;
 
     #[ORM\Column(name: 'purchasePrice', type: Types::DECIMAL, precision: 7, scale: 2, nullable: true)]
     private $purchasePrice;
@@ -330,14 +330,16 @@ class Item implements \Stringable
         }
     }
 
-    public function setCommission(mixed $commission): self
+    public function setCommission(?\DateTimeInterface $commission): self
     {
-        $this->commission = $commission;
+        $this->commission = $commission instanceof \DateTimeImmutable
+            ? $commission
+            : ($commission instanceof \DateTime ? \DateTimeImmutable::createFromInterface($commission) : null);
 
         return $this;
     }
 
-    public function getCommission(): ?\DateTime
+    public function getCommission(): ?\DateTimeImmutable
     {
         return $this->commission;
     }

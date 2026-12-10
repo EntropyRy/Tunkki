@@ -82,15 +82,15 @@ class Member implements \Stringable
     #[ORM\Column(name: 'reject_reason', type: Types::TEXT, nullable: true)]
     private ?string $rejectReason = null;
 
-    #[ORM\Column(name: 'ApplicationDate', type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTime $ApplicationDate = null;
+    #[ORM\Column(name: 'ApplicationDate', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $ApplicationDate = null;
 
     #[ORM\Column(
         name: 'ApplicationHandledDate',
-        type: Types::DATETIME_MUTABLE,
+        type: Types::DATETIME_IMMUTABLE,
         nullable: true,
     ),]
-    private ?\DateTime $ApplicationHandledDate = null;
+    private ?\DateTimeImmutable $ApplicationHandledDate = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $AcceptedAsHonoraryMember = null;
@@ -315,14 +315,16 @@ class Member implements \Stringable
         return $this->Application;
     }
 
-    public function setApplicationDate(mixed $applicationDate = null): self
+    public function setApplicationDate(?\DateTimeInterface $applicationDate = null): self
     {
-        $this->ApplicationDate = $applicationDate;
+        $this->ApplicationDate = $applicationDate instanceof \DateTimeImmutable
+            ? $applicationDate
+            : ($applicationDate instanceof \DateTime ? \DateTimeImmutable::createFromInterface($applicationDate) : null);
 
         return $this;
     }
 
-    public function getApplicationDate(): ?\DateTime
+    public function getApplicationDate(): ?\DateTimeImmutable
     {
         return $this->ApplicationDate;
     }
@@ -394,14 +396,16 @@ class Member implements \Stringable
     }
 
     public function setApplicationHandledDate(
-        mixed $applicationHandledDate = null,
+        ?\DateTimeInterface $applicationHandledDate = null,
     ): self {
-        $this->ApplicationHandledDate = $applicationHandledDate;
+        $this->ApplicationHandledDate = $applicationHandledDate instanceof \DateTimeImmutable
+            ? $applicationHandledDate
+            : ($applicationHandledDate instanceof \DateTime ? \DateTimeImmutable::createFromInterface($applicationHandledDate) : null);
 
         return $this;
     }
 
-    public function getApplicationHandledDate(): ?\DateTime
+    public function getApplicationHandledDate(): ?\DateTimeImmutable
     {
         return $this->ApplicationHandledDate;
     }

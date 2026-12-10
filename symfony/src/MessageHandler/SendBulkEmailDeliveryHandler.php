@@ -12,12 +12,12 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
-final class SendBulkEmailDeliveryHandler
+final readonly class SendBulkEmailDeliveryHandler
 {
     public function __construct(
-        private readonly EntityManagerInterface $entityManager,
-        private readonly EmailService $emailService,
-        private readonly ClockInterface $clock,
+        private EntityManagerInterface $entityManager,
+        private EmailService $emailService,
+        private ClockInterface $clock,
     ) {
     }
 
@@ -69,5 +69,4 @@ final class SendBulkEmailDeliveryHandler
         }
         $this->entityManager->flush();
     }
-
 }

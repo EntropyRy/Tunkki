@@ -95,7 +95,7 @@ final class MemberFactory extends PersistentObjectFactory
         return $this->with([
             'isActiveMember' => false,
             'Application' => self::faker()->paragraph(),
-            'ApplicationDate' => new \DateTime('-7 days'),
+            'ApplicationDate' => new \DateTimeImmutable('-7 days'),
         ]);
     }
 

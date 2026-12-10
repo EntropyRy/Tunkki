@@ -21,19 +21,8 @@ class EmailSendJob
     #[ORM\Column(type: Types::INTEGER)]
     private ?int $id = null;
 
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    private Email $email;
-
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
-    private Member $requestedBy;
-
     #[ORM\Column(type: Types::STRING, length: 20)]
     private string $status = self::STATUS_QUEUED;
-
-    #[ORM\Column(type: Types::INTEGER)]
-    private int $totalRecipients = 0;
 
     #[ORM\Column(type: Types::INTEGER)]
     private int $processedRecipients = 0;
@@ -44,32 +33,71 @@ class EmailSendJob
     #[ORM\Column(type: Types::INTEGER)]
     private int $failedRecipients = 0;
 
-    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-    private \DateTimeImmutable $createdAt;
-
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $startedAt = null;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $finishedAt = null;
 
-    public function __construct(Email $email, Member $requestedBy, int $totalRecipients, \DateTimeImmutable $createdAt)
+    public function __construct(
+        #[ORM\ManyToOne]
+        #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+        private Email $email,
+        #[ORM\ManyToOne]
+        #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
+        private Member $requestedBy,
+        #[ORM\Column(type: Types::INTEGER)]
+        private int $totalRecipients,
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+        private \DateTimeImmutable $createdAt
+    )
     {
-        $this->email = $email;
-        $this->requestedBy = $requestedBy;
-        $this->totalRecipients = $totalRecipients;
-        $this->createdAt = $createdAt;
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getEmail(): Email { return $this->email; }
-    public function getRequestedBy(): Member { return $this->requestedBy; }
-    public function getStatus(): string { return $this->status; }
-    public function getTotalRecipients(): int { return $this->totalRecipients; }
-    public function getProcessedRecipients(): int { return $this->processedRecipients; }
-    public function getSentRecipients(): int { return $this->sentRecipients; }
-    public function getFailedRecipients(): int { return $this->failedRecipients; }
-    public function isActive(): bool { return self::STATUS_COMPLETED !== $this->status; }
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getEmail(): Email
+    {
+        return $this->email;
+    }
+
+    public function getRequestedBy(): Member
+    {
+        return $this->requestedBy;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function getTotalRecipients(): int
+    {
+        return $this->totalRecipients;
+    }
+
+    public function getProcessedRecipients(): int
+    {
+        return $this->processedRecipients;
+    }
+
+    public function getSentRecipients(): int
+    {
+        return $this->sentRecipients;
+    }
+
+    public function getFailedRecipients(): int
+    {
+        return $this->failedRecipients;
+    }
+
+    public function isActive(): bool
+    {
+        return self::STATUS_COMPLETED !== $this->status;
+    }
 
     public function markStarted(\DateTimeImmutable $now): void
     {

@@ -152,7 +152,7 @@ class Event implements \Stringable
         targetEntity: EventArtistInfo::class,
         mappedBy: \Event::class,
     ),]
-    #[OrderBy(['stage' => 'ASC', 'StartTime' => 'ASC'])]
+    #[OrderBy(['stage' => \SortDirection::Ascending, 'StartTime' => \SortDirection::Ascending])]
     private Collection $eventArtistInfos;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
@@ -212,7 +212,7 @@ class Event implements \Stringable
         mappedBy: 'event',
         orphanRemoval: true,
     ),]
-    #[OrderBy(['id' => 'DESC'])]
+    #[OrderBy(['id' => \SortDirection::Descending])]
     private Collection $tickets;
 
     #[ORM\Column(type: Types::INTEGER)]
@@ -273,7 +273,7 @@ class Event implements \Stringable
      * @var Collection<int, Happening>
      */
     #[ORM\OneToMany(targetEntity: Happening::class, mappedBy: 'event')]
-    #[OrderBy(['time' => 'ASC'])]
+    #[OrderBy(['time' => \SortDirection::Ascending])]
     private Collection $happenings;
 
     #[ORM\Column(nullable: true)]
@@ -295,7 +295,7 @@ class Event implements \Stringable
      * @var Collection<int, Product>
      */
     #[ORM\OneToMany(targetEntity: Product::class, mappedBy: 'event')]
-    #[OrderBy(['amount' => 'ASC'])]
+    #[OrderBy(['amount' => \SortDirection::Ascending])]
     private Collection $products;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

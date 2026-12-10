@@ -114,7 +114,7 @@ final class EmailAdminController extends CRUDController
         \assert($email instanceof Email);
         $purpose = $email->getPurpose();
 
-        if (!$purpose) {
+        if (!$purpose instanceof EmailPurpose) {
             $this->addFlash('sonata_flash_error', 'Email purpose not set.');
 
             return new RedirectResponse(
