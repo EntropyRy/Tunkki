@@ -49,9 +49,8 @@ class EmailSendJob
         #[ORM\Column(type: Types::INTEGER)]
         private int $totalRecipients,
         #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-        private \DateTimeImmutable $createdAt
-    )
-    {
+        private \DateTimeImmutable $createdAt,
+    ) {
     }
 
     public function getId(): ?int

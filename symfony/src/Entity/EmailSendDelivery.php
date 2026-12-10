@@ -53,10 +53,10 @@ class EmailSendDelivery
     private ?\DateTimeImmutable $processedAt = null;
 
     public function __construct(#[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    private EmailSendJob $job, #[ORM\Column(type: Types::STRING, length: 255)]
-    private string $recipientEmail, #[ORM\Column(type: Types::STRING, length: 10)]
-    private string $locale, Email $email)
+        #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+        private EmailSendJob $job, #[ORM\Column(type: Types::STRING, length: 255)]
+        private string $recipientEmail, #[ORM\Column(type: Types::STRING, length: 10)]
+        private string $locale, Email $email)
     {
         $this->subject = $email->getSubject();
         $this->body = $email->getBody();
