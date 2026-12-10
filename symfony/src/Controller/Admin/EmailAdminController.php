@@ -5,17 +5,24 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Entity\Email;
+use App\Entity\EmailSendDelivery;
+use App\Entity\EmailSendJob;
 use App\Entity\Event;
 use App\Entity\User;
 use App\Enum\EmailPurpose;
-use App\Service\Email\EmailService;
+use App\Message\SendBulkEmailDelivery;
+use App\Repository\EmailSendJobRepository;
+use App\Service\Email\RecipientResolver;
 use App\Service\QrService;
+use App\Time\ClockInterface;
+use Doctrine\ORM\EntityManagerInterface;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\MessageBusInterface;
 
 /**
  * @extends CRUDController<Email>
@@ -51,14 +58,18 @@ final class EmailAdminController extends CRUDController
         return parent::editAction($request);
     }
 
-    public function sendProgressAction(): JsonResponse
+    public function sendProgressAction(EmailSendJobRepository $jobRepository): JsonResponse
     {
-        $session = $this->requestStack->getSession();
-        $progress = $session->get('email_send_progress', [
+        $email = $this->admin->getSubject();
+        \assert($email instanceof Email);
+        $job = $jobRepository->findLatestForEmail($email);
+
+        $progress = $job instanceof EmailSendJob ? $this->jobPayload($job) : [
+            'status' => 'idle',
             'current' => 0,
             'total' => 0,
             'completed' => false,
-        ]);
+        ];
 
         // Make sure to return fresh data, not cached
         return new JsonResponse($progress, 200, [
@@ -93,10 +104,14 @@ final class EmailAdminController extends CRUDController
     }
 
     public function sendAction(
-        EmailService $emailService,
+        RecipientResolver $recipientResolver,
+        EmailSendJobRepository $jobRepository,
+        EntityManagerInterface $entityManager,
+        MessageBusInterface $messageBus,
+        ClockInterface $clock,
     ): RedirectResponse|JsonResponse {
-        $session = $this->requestStack->getSession();
         $email = $this->admin->getSubject();
+        \assert($email instanceof Email);
         $purpose = $email->getPurpose();
 
         if (!$purpose) {
@@ -110,74 +125,47 @@ final class EmailAdminController extends CRUDController
             );
         }
 
-        // Initialize progress
-        $session->set('email_send_progress', [
-            'current' => 0,
-            'total' => 0,
-            'completed' => false,
-        ]);
-
         if ($this->requestStack->getCurrentRequest()->isXmlHttpRequest()) {
             try {
                 $user = $this->getUser();
                 \assert($user instanceof User);
-
-                $result = $emailService->send(
-                    $email,
-                    function (int $current, int $total) use ($session): void {
-                        $session->set('email_send_progress', [
-                            'current' => $current,
-                            'total' => $total,
-                            'completed' => $current >= $total,
-                            'redirectUrl' => $this->admin->generateUrl(
-                                'list',
-                                $this->admin->getFilterParameters()
-                            ),
-                        ]);
-                        $session->save();
-                        usleep(100000); // 0.1 seconds
-                    },
-                    $user->getMember()
-                );
-
-                $this->addFlash(
-                    'sonata_flash_success',
-                    \sprintf(
-                        '%d emails sent for purpose "%s".',
-                        $result->totalSent,
-                        $purpose->value
-                    )
-                );
-
-                if ($result->getFailureCount() > 0) {
-                    $this->addFlash(
-                        'sonata_flash_warning',
-                        \sprintf('%d emails failed to send.', $result->getFailureCount())
-                    );
+                $member = $user->getMember();
+                $existing = $jobRepository->findLatestForEmail($email);
+                if ($existing instanceof EmailSendJob && $existing->isActive()) {
+                    return new JsonResponse($this->jobPayload($existing), Response::HTTP_ACCEPTED);
                 }
 
-                return new JsonResponse([
-                    'success' => true,
-                    'count' => $result->totalSent,
-                    'redirectUrl' => $this->admin->generateUrl(
-                        'list',
-                        $this->admin->getFilterParameters()
-                    ),
-                ]);
-            } catch (\Exception $e) {
-                $this->addFlash(
-                    'sonata_flash_error',
-                    \sprintf('Error: %s', $e->getMessage())
-                );
+                $purposes = [$purpose, ...$email->getRecipientGroups()];
+                $recipients = 1 === \count($purposes)
+                    ? $recipientResolver->resolve($purpose, $email->getEvent())
+                    : $recipientResolver->resolveMultiple($purposes, $email->getEvent());
+                $now = $clock->now();
+                $job = new EmailSendJob($email, $member, \count($recipients), $now);
+                $entityManager->persist($job);
+                foreach ($recipients as $recipient) {
+                    $entityManager->persist(new EmailSendDelivery($job, $recipient->email, $recipient->locale, $email));
+                }
+                if ([] === $recipients) {
+                    $job->completeWithoutRecipients($now);
+                }
+                $entityManager->flush();
 
+                if ([] !== $recipients) {
+                    $deliveries = $entityManager->getRepository(EmailSendDelivery::class)->findBy(['job' => $job]);
+                    foreach ($deliveries as $delivery) {
+                        $deliveryId = $delivery->getId();
+                        \assert(null !== $deliveryId);
+                        $messageBus->dispatch(new SendBulkEmailDelivery($deliveryId));
+                    }
+                }
+
+                return new JsonResponse($this->jobPayload($job), Response::HTTP_ACCEPTED);
+            } catch (\Exception $e) {
                 return new JsonResponse([
                     'success' => false,
                     'error' => $e->getMessage(),
-                    'redirectUrl' => $this->admin->generateUrl(
-                        'list',
-                        $this->admin->getFilterParameters()
-                    ),
-                ]);
+                    'redirectUrl' => $this->admin->generateUrl('list', $this->admin->getFilterParameters()),
+                ], Response::HTTP_INTERNAL_SERVER_ERROR);
             }
         }
 
@@ -187,5 +175,23 @@ final class EmailAdminController extends CRUDController
                 $this->admin->getFilterParameters()
             )
         );
+    }
+
+    private function jobPayload(EmailSendJob $job): array
+    {
+        return [
+            'success' => true,
+            'jobId' => $job->getId(),
+            'status' => $job->getStatus(),
+            'current' => $job->getProcessedRecipients(),
+            'total' => $job->getTotalRecipients(),
+            'sent' => $job->getSentRecipients(),
+            'count' => $job->getSentRecipients(),
+            'failed' => $job->getFailedRecipients(),
+            'completed' => !$job->isActive(),
+            'progressUrl' => $this->admin->generateObjectUrl('send_progress', $job->getEmail()),
+            'listUrl' => $this->admin->generateUrl('list', $this->admin->getFilterParameters()),
+            'redirectUrl' => $this->admin->generateUrl('list', $this->admin->getFilterParameters()),
+        ];
     }
 }

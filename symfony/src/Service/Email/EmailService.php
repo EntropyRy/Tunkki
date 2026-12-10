@@ -7,6 +7,7 @@ namespace App\Service\Email;
 use App\DTO\EmailRecipient;
 use App\DTO\EmailSendResult;
 use App\Entity\Email;
+use App\Entity\EmailSendDelivery;
 use App\Entity\Event;
 use App\Entity\Member;
 use App\Entity\Sonata\SonataMediaMedia;
@@ -133,6 +134,34 @@ class EmailService
 
         $recipient = new EmailRecipient($recipientEmail, $locale);
         $message = $this->createEmailMessage($emailTemplate, $recipient, $extraContext);
+
+        $this->mailer->send($message);
+    }
+
+    /**
+     * Deliver a previously approved bulk-email snapshot.
+     *
+     * This deliberately does not re-read the Email entity: administrators may
+     * edit a template after queueing without changing the queued mailing.
+     */
+    public function sendDelivery(EmailSendDelivery $delivery): void
+    {
+        $message = new TemplatedEmail()
+            ->to($delivery->getRecipientEmail())
+            ->replyTo($delivery->getReplyTo() ?: 'hallitus@entropy.fi')
+            ->subject('[Entropy] '.$delivery->getSubject())
+            ->htmlTemplate('emails/email.html.twig')
+            ->context([
+                'body' => $delivery->getBody(),
+                'links' => $delivery->getAddLoginLinksToFooter(),
+                'img' => $delivery->getImage(),
+                'locale' => $delivery->getLocale(),
+            ]);
+
+        if (EmailPurpose::ACTIVE_MEMBER_INFO_PACKAGE === $delivery->getPurpose()) {
+            $fromName = 'en' === $delivery->getLocale() ? 'Entropy Board' : 'Entropyn Hallitus';
+            $message->from(new Address('hallitus@entropy.fi', $fromName));
+        }
 
         $this->mailer->send($message);
     }

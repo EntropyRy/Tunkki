@@ -124,6 +124,7 @@ help:
 	@echo "  make clean-test-db        - Reset test database (drop/create/schema:update)"
 	@echo "  make grant-test-db-privileges - Grant test user privileges on test_* databases"
 	@echo "  make update-dev           - Update dev env (pull/build/up, composer update, importmap, stan, style, rector)"
+	@echo "  make deploy               - Pull/build production, migrate, compile assets, restart worker"
 	@echo ""
 	@echo "$(BOLD)Variables (override)$(RESET)"
 	@echo "  PHP_EXEC=php | FILTER=src/Security | PHPSTAN_LEVEL=5 | GIT_DIFF_BASE=main"
@@ -131,6 +132,19 @@ help:
 	@echo ""
 
 # ---------------- Testing ----------------------------------------------------
+
+.PHONY: deploy
+deploy:
+	@$(COMPOSE) stop worker
+	@$(COMPOSE) pull
+	@$(COMPOSE) build --pull
+	@$(COMPOSE) up -d db fpm web
+	@$(COMPOSE) exec -T $(PHP_FPM_SERVICE) ./bin/composer.phar selfupdate
+	@git pull
+	@$(COMPOSE) exec -T $(PHP_FPM_SERVICE) ./bin/composer.phar install -a -o --no-dev
+	@$(COMPOSE) exec -T $(PHP_FPM_SERVICE) php ./bin/console doctrine:migrations:migrate --no-interaction
+	@$(COMPOSE) exec -T $(PHP_FPM_SERVICE) php ./bin/console asset-map:compile
+	@$(COMPOSE) up -d --build --force-recreate worker
 
 
 

@@ -233,6 +233,8 @@ final class EmailAdminControllerTest extends FixturesWebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->client->assertSelectorExists('#sendEmails');
+        $this->client->assertSelectorExists('#emailSendNotice');
+        $this->client->assertSelectorExists('#emailListLink');
     }
 
     public function testStandalonePreviewHidesSendButtonForNonSendablePurpose(): void
@@ -475,17 +477,16 @@ final class EmailAdminControllerTest extends FixturesWebTestCase
             'allowActiveMemberMails' => true,
         ]);
 
-        // Stub EmailService to simulate partial failure
+        // The async handler records a per-recipient transport failure without
+        // stopping the remaining deliveries.
         $mockEmailService = $this->createStub(\App\Service\Email\EmailService::class);
-        $mockEmailService->method('send')->willReturn(
-            new \App\DTO\EmailSendResult(
-                totalSent: 2,
-                totalRecipients: 3,
-                purposes: [EmailPurpose::AKTIIVIT],
-                failedRecipients: ['failed@example.com'], // 1 failed
-                sentAt: new \DateTimeImmutable(),
-            )
-        );
+        $deliveries = 0;
+        $mockEmailService->method('sendDelivery')->willReturnCallback(static function () use (&$deliveries): void {
+            ++$deliveries;
+            if (3 === $deliveries) {
+                throw new \RuntimeException('Mail transport failed');
+            }
+        });
 
         // Replace EmailService in container
         static::getContainer()->set(\App\Service\Email\EmailService::class, $mockEmailService);
@@ -502,14 +503,7 @@ final class EmailAdminControllerTest extends FixturesWebTestCase
         $this->assertSame(2, $data['count'], 'Should report 2 successful sends out of 3');
         $this->assertArrayHasKey('redirectUrl', $data);
 
-        // The critical behavior tested here:
-        // - EmailService returns result with 1 failed recipient
-        // - Controller still returns success: true (because some succeeded)
-        // - Controller executes the if ($result->getFailureCount() > 0) branch
-        // - Flash warning is added (code path coverage)
-
-        // This test verifies the controller properly handles partial failures
-        // by mocking EmailService to return a result with failedRecipients
+        $this->assertSame(1, $data['failed']);
     }
 
     public function testSendActionHandlesExceptionsGracefully(): void
