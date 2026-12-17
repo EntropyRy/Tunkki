@@ -12,6 +12,8 @@ use App\Factory\EventFactory;
 use App\Tests\_Base\FixturesWebTestCase;
 use PHPUnit\Framework\Attributes\Group;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Zenstruck\Foundry\Proxy;
 
 #[Group('admin')]
@@ -293,6 +295,17 @@ final class EmailAdminTest extends FixturesWebTestCase
         $form = $admin->getFormBuilder()->getForm();
 
         self::assertTrue($form->has('replyTo'));
+        self::assertInstanceOf(EmailType::class, $form->get('replyTo')->getConfig()->getType()->getInnerType());
+    }
+
+    public function testReplyToRejectsMalformedEmailAddress(): void
+    {
+        $email = EmailFactory::new()->create(['replyTo' => 'hallitus@entropy.fi.']);
+
+        $violations = static::getContainer()->get(ValidatorInterface::class)->validate($email);
+
+        self::assertCount(1, $violations);
+        self::assertSame('replyTo', $violations->get(0)->getPropertyPath());
     }
 
     private function emailAdmin(): EmailAdmin

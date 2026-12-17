@@ -14,6 +14,7 @@ use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface as RouteCollection;
 use Sonata\AdminBundle\Show\ShowMapper;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 
 /**
@@ -273,8 +274,9 @@ final class EmailAdmin extends AbstractAdmin
         }
 
         $formMapper
-            ->add('replyTo', null, [
+            ->add('replyTo', EmailType::class, [
                 'help' => 'Empty defaults to hallitus@entropy.fi.',
+                'required' => false,
             ]);
     }
 

@@ -6,6 +6,11 @@ const Collapse = bootstrap.Collapse;
 const Dropdown = bootstrap.Dropdown;
 const Tab = bootstrap.Tab;
 
-document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => {
-    new bootstrap.Tooltip(element);
-});
+const initializeTooltips = () => {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => {
+        bootstrap.Tooltip.getOrCreateInstance(element);
+    });
+};
+
+initializeTooltips();
+document.addEventListener('turbo:load', initializeTooltips);

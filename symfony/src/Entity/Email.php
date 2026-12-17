@@ -8,6 +8,7 @@ use App\Enum\EmailPurpose;
 use App\Repository\EmailRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EmailRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -46,6 +47,7 @@ class Email implements \Stringable
     private ?Event $event = null;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
+    #[Assert\Email]
     private ?string $replyTo = null;
 
     #[ORM\Column(nullable: true)]
