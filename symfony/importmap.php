@@ -121,10 +121,10 @@ return [
         'version' => '1.25.13',
     ],
     'prosemirror-view' => [
-        'version' => '1.44.3',
+        'version' => '1.44.4',
     ],
     'prosemirror-transform' => [
-        'version' => '1.12.8',
+        'version' => '1.13.0',
     ],
     'prosemirror-state' => [
         'version' => '1.4.4',
@@ -199,11 +199,11 @@ return [
         'version' => '1.3.4',
     ],
     'prosemirror-view/style/prosemirror.min.css' => [
-        'version' => '1.44.3',
+        'version' => '1.44.4',
         'type' => 'css',
     ],
     '@stripe/stripe-js' => [
-        'version' => '10.5.0',
+        'version' => '10.5.1',
     ],
     '@toast-ui/editor/dist/theme/toastui-editor-dark.css' => [
         'version' => '3.2.3',
