@@ -141,7 +141,7 @@ class Email implements \Stringable
     {
         // Store as string values for JSON serialization
         $this->recipientGroups = array_map(
-            static fn (EmailPurpose|string $value) => $value instanceof EmailPurpose ? $value->value : $value,
+            static fn (EmailPurpose|string $value): string => $value instanceof EmailPurpose ? $value->value : $value,
             $recipientGroups
         );
 

@@ -118,13 +118,13 @@ return [
         'type' => 'css',
     ],
     'prosemirror-model' => [
-        'version' => '1.25.13',
+        'version' => '1.26.0',
     ],
     'prosemirror-view' => [
-        'version' => '1.44.4',
+        'version' => '1.45.0',
     ],
     'prosemirror-transform' => [
-        'version' => '1.13.0',
+        'version' => '1.13.1',
     ],
     'prosemirror-state' => [
         'version' => '1.4.4',
@@ -133,7 +133,7 @@ return [
         'version' => '1.2.3',
     ],
     'prosemirror-commands' => [
-        'version' => '1.7.2',
+        'version' => '1.7.3',
     ],
     'prosemirror-inputrules' => [
         'version' => '1.7.0',
@@ -199,7 +199,7 @@ return [
         'version' => '1.3.4',
     ],
     'prosemirror-view/style/prosemirror.min.css' => [
-        'version' => '1.44.4',
+        'version' => '1.45.0',
         'type' => 'css',
     ],
     '@stripe/stripe-js' => [
